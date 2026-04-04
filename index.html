@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speedrun Websites | The Growth Engine</title>
+    
+    <!-- Fonts: Cormorant Garamond (Headings) & Inter (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* ══════════════════════════════════════════════
+           EDITORIAL LUXURY DESIGN SYSTEM
+           ══════════════════════════════════════════════ */
+        :root {
+            /* TYPOGRAPHY */
+            --font-serif: 'Cormorant Garamond', serif;
+            --font-sans: 'Inter', sans-serif;
+            
+            /* TOKENS - LIGHT (Default) */
+            --bg-body: #F7F6F2;
+            --surface-base: #FFFFFF;
+            --surface-elevated: #F0EFE9;
+            --border-subtle: rgba(0, 0, 0, 0.08);
+            --border-strong: rgba(0, 0, 0, 0.15);
+            
+            --text-primary: #1A1A1A;
+            --text-secondary: #4A4A4A;
+            --text-muted: #737373;
+            
+            --action-primary: #1A1A1A;
+            --action-primary-hover: #333333;
+            --action-text: #FFFFFF;
+        }
+
+        [data-theme="dark"] {
+            --bg-body: #0A0A0A;
+            --surface-base: #141414;
+            --surface-elevated: #1F1F1F;
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-strong: rgba(255, 255, 255, 0.15);
+            
+            --text-primary: #FFFFFF;
+            --text-secondary: #A3A3A3;
+            --text-muted: #737373;
+            
+            --action-primary: #FFFFFF;
+            --action-primary-hover: #E5E5E5;
+            --action-text: #0A0A0A;
+        }
+
+        /* ══════════════════════════════════════════════
+           GLOBAL RESETS (NO OVERLAPPING OR BLUE LINKS)
+           ══════════════════════════════════════════════ */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: background-color 0.4s ease, color 0.4s ease;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: var(--font-serif);
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        p { margin-bottom: 1.5rem; color: var(--text-secondary); }
+        img { max-width: 100%; height: auto; display: block; }
+
+        /* CONTAINERS & SECTIONS */
+        section {
+            padding: 6rem 1.5rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* ══════════════════════════════════════════════
+           NAVBAR
+           ══════════════════════════════════════════════ */
+        .nav {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: rgba(var(--bg-body), 0.8);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        
+        .nav-inner {
+            display: flex; justify-content: space-between; align-items: center;
+            max-width: 1200px; margin: 0 auto; padding: 1.25rem 1.5rem;
+        }
+
+        .logo { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 600; letter-spacing: 0.05em; }
+
+        .nav-links { display: flex; gap: 2rem; align-items: center; }
+        .nav-links a { font-size: 0.85rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-secondary); transition: color 0.3s; }
+        .nav-links a:hover { color: var(--text-primary); }
+
+        .nav-right { display: flex; align-items: center; gap: 1rem; }
+        
+        .theme-toggle { background: transparent; border: none; cursor: pointer; color: var(--text-primary); display: flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; }
+        [data-theme="light"] .icon-sun { display: none; }
+        [data-theme="dark"] .icon-moon { display: none; }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+            padding: 1rem 2rem; font-size: 0.85rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em;
+            cursor: pointer; transition: all 0.3s ease; border: 1px solid;
+        }
+        .btn-primary { background: var(--action-primary); color: var(--action-text); border-color: var(--action-primary); }
+        .btn-primary:hover { background: var(--action-primary-hover); transform: translateY(-2px); }
+        .btn-ghost { background: transparent; color: var(--text-primary); border-color: var(--border-strong); }
+        .btn-ghost:hover { background: var(--surface-elevated); }
+
+        /* ══════════════════════════════════════════════
+           HERO SECTION
+           ══════════════════════════════════════════════ */
+        .hero { padding-top: 10rem; text-align: center; border-bottom: none; }
+        .hero h1 { font-size: clamp(3rem, 6vw, 5.5rem); margin-bottom: 2rem; letter-spacing: -0.02em; }
+        .hero-sub { font-size: 1.1rem; max-width: 600px; margin: 0 auto 3rem auto; color: var(--text-secondary); }
+        .hero-cta { display: flex; gap: 1rem; justify-content: center; align-items: center; margin-bottom: 4rem; }
+
+        /* ══════════════════════════════════════════════
+           STATS GRID
+           ══════════════════════════════════════════════ */
+        .stats-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem; max-width: 1000px; margin: 0 auto; text-align: center;
+        }
+        .stat-card { padding: 3rem 2rem; background: var(--surface-base); border: 1px solid var(--border-subtle); }
+        .stat-num { font-family: var(--font-serif); font-size: 3.5rem; color: var(--text-primary); margin-bottom: 1rem; line-height: 1; }
+        .stat-label { font-size: 0.9rem; color: var(--text-secondary); }
+
+        /* ══════════════════════════════════════════════
+           ZIG-ZAG GROWTH ENGINE
+           ══════════════════════════════════════════════ */
+        .zig-zag-row {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-bottom: 6rem;
+        }
+        .zig-zag-row:last-child { margin-bottom: 0; }
+        .zig-zag-content h2 { font-size: 2.5rem; }
+        .zig-zag-mock {
+            background: var(--surface-base); border: 1px solid var(--border-subtle);
+            padding: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.05); display: flex; flex-direction: column; gap: 1rem;
+        }
+        [data-theme="dark"] .zig-zag-mock { box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        
+        .mock-item { padding: 1rem; background: var(--surface-elevated); border: 1px solid var(--border-subtle); display: flex; align-items: center; gap: 1rem; }
+        .mock-item i { color: var(--text-primary); }
+
+        /* ══════════════════════════════════════════════
+           PRICING ARCHITECTURE
+           ══════════════════════════════════════════════ */
+        .pricing-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; align-items: stretch; margin-top: 4rem;
+        }
+        .price-card {
+            display: flex; flex-direction: column; background: var(--surface-base); border: 1px solid var(--border-subtle); padding: 3rem; height: 100%; transition: transform 0.3s;
+        }
+        .price-card:hover { transform: translateY(-5px); }
+        .price-featured { background: var(--surface-elevated); border-color: var(--text-primary); }
+        
+        .price-subtitle { text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.15em; color: var(--text-muted); margin-bottom: 1rem; }
+        .price-title { font-size: 2rem; margin-bottom: 0.5rem; }
+        .price-cost { font-family: var(--font-serif); font-size: 3rem; margin-bottom: 2rem; line-height: 1; }
+        
+        .price-features { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 1.25rem; flex-grow: 1; margin-bottom: 3rem; }
+        .price-features li { display: flex; gap: 1rem; align-items: center; font-size: 0.95rem; color: var(--text-secondary); }
+        .price-features i { flex-shrink: 0; width: 1.2rem; height: 1.2rem; color: var(--text-primary); }
+
+        /* ══════════════════════════════════════════════
+           FAQ & FOOTER
+           ══════════════════════════════════════════════ */
+        .faq-item { border-bottom: 1px solid var(--border-subtle); }
+        .faq-btn { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 2rem 0; background: none; border: none; cursor: pointer; color: var(--text-primary); font-family: var(--font-serif); font-size: 1.5rem; text-align: left; }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+        .faq-answer.open { max-height: 500px; }
+        .faq-answer p { padding-bottom: 2rem; font-size: 1rem; }
+
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; }
+        .footer-col h4 { font-size: 1.1rem; margin-bottom: 1.5rem; }
+        .footer-col a { display: block; margin-bottom: 0.75rem; color: var(--text-muted); font-size: 0.9rem; transition: color 0.3s; }
+        .footer-col a:hover { color: var(--text-primary); }
+
+        /* ══════════════════════════════════════════════
+           MOBILE OPTIMIZATION
+           ══════════════════════════════════════════════ */
+        @media(max-width: 800px) {
+            .nav-links { display: none; }
+            .stats-grid, .zig-zag-row, .pricing-grid, .footer-grid { grid-template-columns: 1fr; }
+            .zig-zag-row:nth-child(even) .zig-zag-mock { grid-row: 2; }
+            section { padding: 4rem 1.5rem; }
+            .hero h1 { font-size: 2.5rem; }
+            .hero-cta { flex-direction: column; width: 100%; }
+            .hero-cta .btn { width: 100%; }
+        }
+
+        /* ══════════════════════════════════════════════
+           SPA ARCHITECTURE
+           ══════════════════════════════════════════════ */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .page-view { display: none; animation: fadeIn 0.4s ease forwards; }
+        .page-view.active { display: block; }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="#" onclick="switchView('view-home')" class="logo" style="display: flex; flex-direction: column; line-height: 1; text-align: center;"><span>SPEEDRUN</span><span style="font-size: 0.5em; letter-spacing: 0.25em; color: var(--text-muted);">WEBSITES</span></a>
+            <div class="nav-links">
+                <a href="#solution" onclick="switchView('view-home')">Our Solution</a>
+                <a href="#" onclick="switchView('view-growth')">The Growth Engine</a>
+                <a href="#pricing" onclick="switchView('view-home')">Pricing</a>
+                <a href="#faq">FAQ</a>
+            </div>
+            <div class="nav-right">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <i data-lucide="sun" class="icon-sun"></i>
+                    <i data-lucide="moon" class="icon-moon"></i>
+                </button>
+                <a href="#pricing" class="btn btn-primary" style="padding:0.75rem 1.5rem;font-size:0.75rem;">Get Your Website</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PAGE VIEW: HOME -->
+    <div id="view-home" class="page-view active">
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container" style="max-width: 800px;">
+            <h1>YOUR BUSINESS<br>DESERVES TO<br>BE FOUND</h1>
+            <p class="hero-sub">While competitors post on social media hoping for visibility, AI-powered systems recommend businesses with proper, authoritative websites. We build yours in 2 Days — SEO-ready, ChatGPT-visible, and mobile-perfect.</p>
+            <div class="hero-cta">
+                <a href="#pricing" class="btn btn-primary">Start Your Mission <i data-lucide="arrow-right" style="width:1rem;"></i></a>
+                <a href="#solution" class="btn btn-ghost">See How It Works</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <section id="stats">
+        <div class="container">
+            <div style="text-align:center; margin-bottom: 4rem;">
+                <h2>The Numbers Don't Lie</h2>
+                <p>How the modern customer actually discovers local services.</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-num">350%</div>
+                    <div class="stat-label">Increase in conversion probability when engaging a lead within the first 60 seconds.</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num">78%</div>
+                    <div class="stat-label">Of premium, high-value clients book exclusively with the first business that responds.</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num">24/7</div>
+                    <div class="stat-label">Continuous lead generation architecture capturing 3 AM traffic into real appointments.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- THE SEARCH ARCHITECTURE -->
+    <section id="solution">
+        <div class="container">
+            <div style="text-align:center; margin-bottom: 4rem;">
+                <h2>The Search Architecture</h2>
+                <p>How we guarantee your business is prioritized by Google and AI engines.</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card" style="padding: 2.5rem 2rem;">
+                    <i data-lucide="layout-template" style="color:var(--text-primary); width:2rem; height:2rem; margin-bottom:1rem;"></i>
+                    <h3 style="font-size: 1.25rem;">AI-Visible Implementation</h3>
+                    <p class="stat-label">Built with optimized semantic tags specifically so ChatGPT and Gemini can accurately fetch and recommend your services.</p>
+                </div>
+                <div class="stat-card" style="padding: 2.5rem 2rem;">
+                    <i data-lucide="map-pin" style="color:var(--text-primary); width:2rem; height:2rem; margin-bottom:1rem;"></i>
+                    <h3 style="font-size: 1.25rem;">Deep GBP Optimization</h3>
+                    <p class="stat-label">We sync your site mapping directly with Google Business Profile factors to guarantee high localized Map Pack ranking.</p>
+                </div>
+                <div class="stat-card" style="padding: 2.5rem 2rem;">
+                    <i data-lucide="zap" style="color:var(--text-primary); width:2rem; height:2rem; margin-bottom:1rem;"></i>
+                    <h3 style="font-size: 1.25rem;">Core Web Vitals Checked</h3>
+                    <p class="stat-label">Engineered to pass strict Google Core Web Vitals speed tests. Fast loading isn't just a luxury, it's a structural ranking requirement.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- PAGE VIEW: GROWTH ENGINE -->
+    <div id="view-growth" class="page-view" style="padding-top: 8rem;">
+    <!-- GROWTH ENGINE (ZIG ZAG) -->
+    <section id="growth-engine" style="background: var(--surface-base); border-top: 1px solid var(--border-subtle);">
+        <div class="container">
+            <div style="text-align:center; margin-bottom: 5rem; max-width:800px; margin-left:auto; margin-right:auto;">
+                <h2>The Growth Engine:<br>Beyond the Landing Page</h2>
+                <p>We don't just build a digital storefront. We embed a completely automated CRM and outreach engine to manage, respond to, and convert every single lead that interacts with your business.</p>
+            </div>
+
+            <!-- Part 1 -->
+            <div class="zig-zag-row">
+                <div class="zig-zag-content">
+                    <h2>Custom CRM & Data Tracking</h2>
+                    <p>Stop losing high-ticket leads in messy WhatsApp chats. Your custom dashboard automatically categorizes incoming leads, traces origin pipelines, and provides real-time visibility over conversion metrics.</p>
+                    <p>With structured pipeline columns (New Lead, Contacted, Consulted, Booked), you never let a potential customer fall through the cracks.</p>
+                </div>
+                <div class="zig-zag-mock">
+                    <div class="mock-item">
+                        <i data-lucide="layout-dashboard"></i>
+                        <div>
+                            <div style="font-weight:600;font-size:0.9rem;color:var(--text-primary)">Pipeline Velocity</div>
+                            <div style="font-size:0.8rem;color:var(--text-muted)">12 Active Consultations</div>
+                        </div>
+                    </div>
+                    <div class="mock-item">
+                        <i data-lucide="user-check"></i>
+                        <div>
+                            <div style="font-weight:600;font-size:0.9rem;color:var(--text-primary)">Arjun Patel</div>
+                            <div style="font-size:0.8rem;color:var(--text-muted)">High-Intent Lead • Captured via SEO</div>
+                        </div>
+                    </div>
+                    <div class="mock-item">
+                        <i data-lucide="bar-chart"></i>
+                        <div>
+                            <div style="font-weight:600;font-size:0.9rem;color:var(--text-primary)">Conversion Rate</div>
+                            <div style="font-size:0.8rem;color:var(--text-primary)">+ 24% This Month</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Part 2 -->
+            <div class="zig-zag-row">
+                <div class="zig-zag-mock">
+                    <div class="mock-item" style="border-left: 2px solid var(--action-primary);">
+                        <i data-lucide="message-circle"></i>
+                        <div>
+                            <div style="font-weight:600;font-size:0.9rem;color:var(--text-primary)">Client: "Are you open on Sundays?"</div>
+                            <div style="font-size:0.8rem;color:var(--text-muted)">Received 2:14 AM</div>
+                        </div>
+                    </div>
+                    <div class="mock-item" style="background:var(--bg-body); border-left: 2px solid var(--text-muted);">
+                        <i data-lucide="bot"></i>
+                        <div>
+                            <div style="font-weight:600;font-size:0.9rem;color:var(--text-primary)">Automated Response [SLA: 5s]</div>
+                            <div style="font-size:0.8rem;color:var(--text-muted)">"Yes! We are open from 10 AM to 5 PM on Sundays. Use this link to directly book a slot:"</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="zig-zag-content">
+                    <h2>Automated WhatsApp Outreach</h2>
+                    <p>Speed to lead is everything. Our automated outreach bot recognizes inbound queries and delivers context-aware responses within 5 seconds—answering FAQs, booking appointments, and engaging clients before your competitors even wake up.</p>
+                    <p>Deploy missed-call text-back triggers so a busy phone line never translates into lost revenue.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    </div> <!-- END VIEW: GROWTH ENGINE -->
+
+    <!-- PRICING -->
+    <section id="pricing">
+        <div class="container">
+            <div style="text-align:center; max-width:600px; margin:0 auto;">
+                <h2>Professional Design. Zero Bloat.</h2>
+                <p>Transparent pricing architecture. Zero monthly retainers.</p>
+            </div>
+            
+            <div class="pricing-grid">
+                <!-- Card 1 -->
+                <div class="price-card">
+                    <div class="price-subtitle">Base Architecture</div>
+                    <h3 class="price-title">The Landing Page</h3>
+                    <div class="price-cost">&#8377;14,999</div>
+                    <p style="font-size:0.85rem; color:var(--text-muted); font-weight:500; margin-bottom:2rem;">Delivery: 2 Days</p>
+                    <ul class="price-features">
+                        <li><i data-lucide="check-circle-2"></i> AI-Visible Website Implementation</li>
+                        <li><i data-lucide="check-circle-2"></i> Deep GBP Local Optimization</li>
+                        <li><i data-lucide="check-circle-2"></i> Domain & High-Speed Hosting</li>
+                        <li><i data-lucide="check-circle-2"></i> Clean Editorial Design System</li>
+                    </ul>
+                    <a href="#" class="btn btn-ghost" style="width:100%">Start Build</a>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="price-card">
+                    <div class="price-subtitle">Standalone System</div>
+                    <h3 class="price-title">The Growth Engine</h3>
+                    <div class="price-cost">&#8377;25,000</div>
+                    <p style="font-size:0.85rem; color:var(--text-muted); font-weight:500; margin-bottom:2rem;">Delivery: 1 Week</p>
+                    <ul class="price-features">
+                        <li><i data-lucide="check-circle-2"></i> Custom Operations CRM Setup</li>
+                        <li><i data-lucide="check-circle-2"></i> Automated WhatsApp Outreach Bot</li>
+                        <li><i data-lucide="check-circle-2"></i> Missed Call Text-Back Triggers</li>
+                        <li><i data-lucide="check-circle-2"></i> Sales Pipeline Management</li>
+                    </ul>
+                    <a href="#" class="btn btn-ghost" style="width:100%">Get System</a>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="price-card price-featured">
+                    <div class="price-subtitle" style="color:var(--text-primary)">End-to-End Operation</div>
+                    <h3 class="price-title">The Ultimate Package</h3>
+                    <div class="price-cost">&#8377;35,000</div>
+                    <p style="font-size:0.85rem; color:var(--text-muted); font-weight:500; margin-bottom:2rem;">Delivery: 1 Week</p>
+                    <ul class="price-features">
+                        <li><i data-lucide="check-circle-2"></i> High-Converting Landing Page</li>
+                        <li><i data-lucide="check-circle-2"></i> Deep Local Area SEO Map Dominance</li>
+                        <li><i data-lucide="check-circle-2"></i> Automated CRM & Sales Engine</li>
+                        <li><i data-lucide="check-circle-2"></i> Priority Deployment</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary" style="width:100%">Secure Full Package</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    </div> <!-- END VIEW: HOME -->
+
+    <!-- FAQ -->
+    <section id="faq" style="background:var(--surface-base);">
+        <div class="container" style="max-width:800px;">
+            <div style="text-align:center; margin-bottom: 4rem;">
+                <h2>Mission Briefing FAQ</h2>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-btn" onclick="toggleFAQ(this)" aria-expanded="false">
+                    Is it really just a flat fee? What's the catch?
+                    <i data-lucide="plus"></i>
+                </button>
+                <div class="faq-answer"><p>No catch. We build elite sites for a flat fee. Retainers are a scam to drain small businesses. We set you up, optimize your systems, and turn over the keys permanently.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-btn" onclick="toggleFAQ(this)" aria-expanded="false">
+                    Why can't I just use Instagram or Google Maps?
+                    <i data-lucide="plus"></i>
+                </button>
+                <div class="faq-answer"><p>AI tools (ChatGPT, Gemini) and Google's core engines prioritize structured, fast-loading domain websites. If you rely solely on social media, you are invisible to the next generation of algorithmic search.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-btn" onclick="toggleFAQ(this)" aria-expanded="false">
+                    Do you write the copy and find images?
+                    <i data-lucide="plus"></i>
+                </button>
+                <div class="faq-answer"><p>Yes. Based on a quick form, we handle all the heavy-lifting, writing ruthless, conversion-optimized copy and curating high-end visual assets so you don't have to lift a finger during the delivery timeline.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-btn" onclick="toggleFAQ(this)" aria-expanded="false">
+                    Can I upgrade to the Growth Engine later?
+                    <i data-lucide="plus"></i>
+                </button>
+                <div class="faq-answer"><p>Yes. Our systems are highly modular. You can start with the Base Architecture to establish your presence, and bolt on the CRM and Outreach bots when your lead volume increases.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-btn" onclick="toggleFAQ(this)" aria-expanded="false">
+                    What happens after the delivery timeline?
+                    <i data-lucide="plus"></i>
+                </button>
+                <div class="faq-answer"><p>Total handover. We deploy the systems, optimize your profiles, provide a full Loom video walkthrough of your new assets, and transfer 100% ownership to you.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <section style="border-bottom:none; padding-bottom: 2rem;">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="logo" style="margin-bottom:1rem;display:inline-block;">SPEEDRUN WEBSITES</a>
+                    <p style="font-size:0.9rem;">Professional web design, automated outreach capabilities, and local SEO designed to dominate local search.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Navigation</h4>
+                    <a href="#solution">Our Solution</a>
+                    <a href="#growth-engine">The Growth Engine</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="#faq">FAQ</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <a href="#">Website Design</a>
+                    <a href="#">CRM Dashboard Integration</a>
+                    <a href="#">Automated WhatsApp AI</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <a href="#">WhatsApp: +91 9883918892</a>
+                    <a href="#">Instagram @speedrunwebsites</a>
+                    <a href="#">prem@speedrunwebsites.com</a>
+                </div>
+            </div>
+            <div style="margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border-subtle); display:flex; justify-content:space-between; align-items:center; font-size:0.85rem; color:var(--text-muted);">
+                <span>&copy; 2026 Speedrun Websites. Built for India.</span>
+                <div style="display:flex;gap:1.5rem;"><a href="#">Privacy</a><a href="#">Terms</a></div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        lucide.createIcons();
+
+        // Theme Toggle Logic
+        const themeBtn = document.getElementById('themeToggle');
+        themeBtn.addEventListener('click', () => {
+            const html = document.documentElement;
+            html.setAttribute('data-theme', html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+        });
+
+        // SPA View Switching
+        function switchView(viewId) {
+            document.querySelectorAll('.page-view').forEach(view => {
+                view.classList.remove('active');
+            });
+            document.getElementById(viewId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // FAQ Toggle Logic
+        function toggleFAQ(btn) {
+            const answer = btn.nextElementSibling;
+            const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+            
+            // Close all
+            document.querySelectorAll('.faq-btn').forEach(b => {
+                b.setAttribute('aria-expanded', 'false');
+                const svg = b.querySelector('svg');
+                if(svg) svg.style.transform = 'rotate(0deg)';
+            });
+            document.querySelectorAll('.faq-answer').forEach(a => {
+                a.classList.remove('open');
+            });
+            
+            if (!isExpanded) {
+                btn.setAttribute('aria-expanded', 'true');
+                const svg = btn.querySelector('svg');
+                if(svg) svg.style.transform = 'rotate(45deg)';
+                answer.classList.add('open');
+            }
+        }
+    </script>
+</body>
+</html>
